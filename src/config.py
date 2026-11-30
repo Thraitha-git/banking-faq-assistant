@@ -22,3 +22,8 @@ BOILERPLATE_PATTERNS = [
 
 # Retrieval
 TOP_K = 3  # chunks returned per question
+
+
+# Generation
+LLM_TEMPERATURE = 0  # least random output
+LLM_CONTEXT_TOKENS = 4096
