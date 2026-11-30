@@ -8,3 +8,13 @@ INDEX_DIR = ROOT_DIR / "data" / "index"
 
 EMBEDDING_MODEL = "sentence-transformers/all-MiniLM-L6-v2"
 OLLAMA_MODEL = "llama3.2:3b"
+
+CHUNK_SIZE = 80
+CHUNK_OVERLAP = 25
+
+# Page headers/footers that would add noise to every embedding.
+DEMO_MARKER = "FICTIONAL - FOR DEMONSTRATION ONLY"
+BOILERPLATE_PATTERNS = [
+    rf"^{DEMO_MARKER}.*$",
+    r"^Page \d+( of \d+)?$",
+]
