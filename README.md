@@ -26,6 +26,17 @@ Python 3.14, pypdf, Sentence-Transformers (all-MiniLM-L6-v2), FAISS, Ollama, Str
     python -m scripts.verify_setup
     pytest -q
 
+## Ingest documents
+
+    python -m scripts.ingest                      # demo PDFs
+    python -m scripts.ingest --input data/raw     # your own PDFs
+
+Options: `--chunk-size`, `--overlap` (both in words), `--show`.
+Output: `data/index/<folder>/chunks.json`.
+
+Limitations: no OCR for scanned PDFs, tables may extract poorly, and chunks do
+not cross page boundaries.
+
 ## Structure
 - `src/` pipeline modules
 - `scripts/` command-line tools
@@ -35,4 +46,4 @@ Python 3.14, pypdf, Sentence-Transformers (all-MiniLM-L6-v2), FAISS, Ollama, Str
 - `data/index/` generated index (not committed)
 
 ## Status
-Phase 0 (setup). The app is not functional yet.
+PDF extraction and chunking work. Embeddings and search are next.
