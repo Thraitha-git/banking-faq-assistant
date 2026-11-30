@@ -18,3 +18,7 @@ BOILERPLATE_PATTERNS = [
     rf"^{DEMO_MARKER}.*$",
     r"^Page \d+( of \d+)?$",
 ]
+
+
+# Retrieval
+TOP_K = 3  # chunks returned per question

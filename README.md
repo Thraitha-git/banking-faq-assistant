@@ -32,7 +32,12 @@ Python 3.14, pypdf, Sentence-Transformers (all-MiniLM-L6-v2), FAISS, Ollama, Str
     python -m scripts.ingest --input data/raw     # your own PDFs
 
 Options: `--chunk-size`, `--overlap` (both in words), `--show`.
-Output: `data/index/<folder>/chunks.json`.
+Output: `data/index/<folder>/chunks.json` and `index.faiss`.
+
+## Search
+
+    python -m scripts.search "I lost my debit card"
+    python -m scripts.search "KYC update" --top-k 5
 
 Limitations: no OCR for scanned PDFs, tables may extract poorly, and chunks do
 not cross page boundaries.
@@ -46,4 +51,4 @@ not cross page boundaries.
 - `data/index/` generated index (not committed)
 
 ## Status
-PDF extraction and chunking work. Embeddings and search are next.
+Ingestion, embeddings and FAISS retrieval work. Answer generation with Ollama is next.
