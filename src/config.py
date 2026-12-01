@@ -31,3 +31,7 @@ LLM_CONTEXT_TOKENS = 4096
 
 # Refuse without calling the model if even the best chunk scores below this.
 MIN_SCORE = 0.30
+
+
+# Files uploaded through the app (ignored by Git, inside data/raw)
+UPLOAD_DIR = RAW_DIR / "uploads"
