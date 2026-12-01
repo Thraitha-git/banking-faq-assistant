@@ -3,9 +3,15 @@ import argparse
 import sys
 
 from src import config
-from src.llm_client import LLMError, generate_answer
-from src.retriever import retrieve
+from src.llm_client import LLMError
+from src.rag_pipeline import answer_question
 from src.vector_store import load_store
+
+
+def describe(hit: dict) -> str:
+    demo = " (fictional demo)" if hit["is_demo"] else ""
+    return (f"{hit['document']}, page {hit['page_number']}, "
+            f"{hit['chunk_id']}, score {hit['score']:.3f}{demo}")
 
 
 def main():
@@ -16,16 +22,19 @@ def main():
 
     try:
         index, chunks = load_store(config.INDEX_DIR / args.folder)
-        hits = retrieve(args.question, index, chunks)
-        answer = generate_answer(args.question, hits)
+        result = answer_question(args.question, index, chunks)
     except (FileNotFoundError, ValueError, LLMError) as error:
         sys.exit(f"ERROR: {error}")
 
-    print(f"\nAnswer:\n{answer}\n\nSources given to the model:")
-    for number, hit in enumerate(hits, start=1):
-        demo = " (fictional demo)" if hit["is_demo"] else ""
-        print(f"[{number}] {hit['document']}, page {hit['page_number']}, "
-              f"{hit['chunk_id']}, score {hit['score']:.3f}{demo}")
+    print(f"\n[{result.status}]\n{result.answer}")
+    if result.status == "answered":
+        print("\nSources:")
+        for hit in result.sources:
+            print(f"[{hit['number']}] {describe(hit)}")
+    elif result.status == "unverified":
+        print("\nRetrieved passages:")
+        for hit in result.retrieved:
+            print(f"- {describe(hit)}\n  {hit['text']}")
 
 
 if __name__ == "__main__":

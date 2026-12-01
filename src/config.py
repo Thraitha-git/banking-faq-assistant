@@ -27,3 +27,7 @@ TOP_K = 3  # chunks returned per question
 # Generation
 LLM_TEMPERATURE = 0  # least random output
 LLM_CONTEXT_TOKENS = 4096
+
+
+# Refuse without calling the model if even the best chunk scores below this.
+MIN_SCORE = 0.30

@@ -42,6 +42,14 @@ Output: `data/index/<folder>/chunks.json` and `index.faiss`.
 Limitations: no OCR for scanned PDFs, tables may extract poorly, and chunks do
 not cross page boundaries.
 
+## Ask
+
+    python -m scripts.ask "What is the personal loan processing fee?"
+    python -m scripts.check_scores
+
+Requires the Ollama app. Answers without valid citations are not shown. Citation
+checks confirm a source number exists, not that the source supports the claim.
+
 ## Structure
 - `src/` pipeline modules
 - `scripts/` command-line tools
@@ -51,4 +59,4 @@ not cross page boundaries.
 - `data/index/` generated index (not committed)
 
 ## Status
-Ingestion, embeddings and FAISS retrieval work. Answer generation with Ollama is next.
+Retrieval, grounded answers and citation checks work in the terminal. The Streamlit UI is next.
