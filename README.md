@@ -50,6 +50,12 @@ not cross page boundaries.
 Requires the Ollama app. Answers without valid citations are not shown. Citation
 checks confirm a source number exists, not that the source supports the claim.
 
+## Chat app
+
+    streamlit run app.py --server.address localhost
+
+Choose the demo policies, or upload your own PDFs and index them.
+
 ## Structure
 - `src/` pipeline modules
 - `scripts/` command-line tools
@@ -59,4 +65,4 @@ checks confirm a source number exists, not that the source supports the claim.
 - `data/index/` generated index (not committed)
 
 ## Status
-Retrieval, grounded answers and citation checks work in the terminal. The Streamlit UI is next.
+The Streamlit chat app works with demo and uploaded PDFs.
