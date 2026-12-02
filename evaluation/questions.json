@@ -1,0 +1,17 @@
+[
+  {"question": "What is the processing fee for a personal loan?", "document": "demo_loan_policy.pdf", "page": 2, "contains": "1.5"},
+  {"question": "What is the minimum monthly average balance for a Regular Savings Account?", "document": "demo_account_opening_policy.pdf", "page": 2, "contains": "5,000"},
+  {"question": "How long is a cheque valid?", "document": "demo_transactions_policy.pdf", "page": 2, "contains": "three months"},
+  {"question": "What should I do if my debit card is lost?", "document": "demo_debit_card_policy.pdf", "page": 2, "contains": "immediately"},
+  {"question": "How often must KYC be updated for high-risk customers?", "document": "demo_kyc_policy.pdf", "page": 2, "contains": "2 years"},
+  {"question": "Within how many working days is a failed ATM withdrawal reversed?", "document": "demo_refunds_policy.pdf", "page": 1, "contains": "5"},
+  {"question": "What is the daily limit for internet banking transfers?", "document": "demo_transactions_policy.pdf", "page": 1, "contains": "2,00,000"},
+  {"question": "What is the prepayment charge on a personal loan?", "document": "demo_loan_policy.pdf", "page": 2, "contains": "2 percent"},
+  {"question": "Are international debit card transactions enabled by default?", "document": "demo_debit_card_policy.pdf", "page": 2, "contains": "disabled"},
+  {"question": "What is the minimum age for a personal loan?", "document": "demo_loan_policy.pdf", "page": 1, "contains": "21"},
+  {"question": "What is the interest rate on fixed deposits?", "document": null},
+  {"question": "How do I apply for a credit card?", "document": null},
+  {"question": "What is the home loan interest rate?", "document": null},
+  {"question": "Who won the cricket match?", "document": null},
+  {"question": "What is the weather today?", "document": null}
+]
